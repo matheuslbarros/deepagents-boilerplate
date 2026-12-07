@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+
+# Secrets and local config
+.env
+
+# Runtime data (agent workspace, SQLite files, LangGraph dev server)
+data/
+workspace/
+.langgraph_api/
