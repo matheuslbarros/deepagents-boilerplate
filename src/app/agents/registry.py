@@ -6,19 +6,32 @@ To add one: write a factory in `app/agents/<name>.py` that returns a
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from typing import Protocol
 
 from deepagents import CompiledSubAgent
+from langchain_core.language_models import BaseChatModel
+from langgraph.store.base import BaseStore
 
 from app.agents.database import build_database_agent
 from app.agents.research import build_research_agent
+from app.agents.shell import build_shell_agent
 from app.config import Settings
 
-SubagentFactory = Callable[[Settings], CompiledSubAgent]
+
+class SubagentFactory(Protocol):
+    def __call__(
+        self,
+        settings: Settings,
+        *,
+        model: BaseChatModel | None = None,
+        store: BaseStore | None = None,
+    ) -> CompiledSubAgent: ...
+
 
 SUBAGENT_FACTORIES: dict[str, SubagentFactory] = {
     "research": build_research_agent,
     "database": build_database_agent,
+    "shell": build_shell_agent,
 }
 
 AGENT_NAMES: tuple[str, ...] = ("main", *SUBAGENT_FACTORIES)
