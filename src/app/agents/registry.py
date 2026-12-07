@@ -10,11 +10,14 @@ from collections.abc import Callable
 
 from deepagents import CompiledSubAgent
 
+from app.agents.research import build_research_agent
 from app.config import Settings
 
 SubagentFactory = Callable[[Settings], CompiledSubAgent]
 
-SUBAGENT_FACTORIES: dict[str, SubagentFactory] = {}
+SUBAGENT_FACTORIES: dict[str, SubagentFactory] = {
+    "research": build_research_agent,
+}
 
 AGENT_NAMES: tuple[str, ...] = ("main", *SUBAGENT_FACTORIES)
 """Every agent with its own memory namespace."""
