@@ -17,6 +17,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 Provider = Literal["anthropic", "openai", "openrouter"]
 Preset = Literal["fast", "balanced", "deep"]
 
+PRESET_FIELDS: dict[str, str] = {
+    "main": "main_preset",
+    "research": "research_preset",
+    "database": "database_preset",
+    "shell": "shell_preset",
+}
+"""Agent name to the setting that picks its preset."""
+
 
 class Settings(BaseSettings):
     """Typed view of the environment."""
